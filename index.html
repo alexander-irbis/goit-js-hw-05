@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS HW-05 — Array Methods</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        max-width: 640px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1a1a1a;
+        line-height: 1.5;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+      }
+
+      section + section {
+        border-top: 1px solid #ddd;
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.75rem;
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.5rem 0.75rem;
+        align-items: baseline;
+      }
+
+      label {
+        font-size: 0.875rem;
+        color: #555;
+        text-align: right;
+      }
+
+      select {
+        font: inherit;
+        font-size: 0.875rem;
+        padding: 0.3rem 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 100%;
+      }
+
+      select:focus {
+        outline: 2px solid #4a90d9;
+        outline-offset: -1px;
+        border-color: #4a90d9;
+      }
+
+      .result-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin-top: 0.75rem;
+      }
+
+      .result {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        background: #f5f7f9;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        min-height: 2rem;
+        font-family: 'SF Mono', ui-monospace, monospace;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .result.success {
+        color: #15803d;
+        background: #f0fdf4;
+      }
+
+      .hints {
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>JS HW-05 — Array Methods</h1>
+
+    <section>
+      <h2>Task 1 — getUserNames</h2>
+      <div class="result-row">
+        <div class="result success" id="t1-result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Task 2 — getUsersWithFriend</h2>
+      <div class="fields">
+        <label for="t2-friend">Friend</label>
+        <select id="t2-friend">
+          <option>Briana Decker</option>
+          <option>Goldie Gentry</option>
+          <option>Adrian Cross</option>
+        </select>
+      </div>
+      <div class="hints">Returns user objects with the selected friend.</div>
+      <div class="result-row">
+        <div class="result success" id="t2-result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Task 3 — sortByDescendingFriendCount</h2>
+      <div class="result-row">
+        <div class="result success" id="t3-result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Task 4 — getTotalBalanceByGender</h2>
+      <div class="fields">
+        <label for="t4-gender">Gender</label>
+        <select id="t4-gender">
+          <option>male</option>
+          <option>female</option>
+        </select>
+      </div>
+      <div class="result-row">
+        <div class="result success" id="t4-result"></div>
+      </div>
+    </section>
+
+    <script type="module">
+      import { getUserNames } from './js/task-1.js';
+      import { getUsersWithFriend } from './js/task-2.js';
+      import { sortByDescendingFriendCount } from './js/task-3.js';
+      import { getTotalBalanceByGender } from './js/task-4.js';
+
+      const nameUsers = [
+        {
+          name: 'Moore Hensley',
+          email: 'moorehensley@indexia.com',
+          balance: 2811,
+        },
+        {
+          name: 'Sharlene Bush',
+          email: 'sharlenebush@tubesys.com',
+          balance: 3821,
+        },
+        {
+          name: 'Ross Vazquez',
+          email: 'rossvazquez@xinware.com',
+          balance: 3793,
+        },
+        {
+          name: 'Elma Head',
+          email: 'elmahead@omatom.com',
+          balance: 2278,
+        },
+        {
+          name: 'Carey Barr',
+          email: 'careybarr@nurali.com',
+          balance: 3951,
+        },
+        {
+          name: 'Blackburn Dotson',
+          email: 'blackburndotson@furnigeer.com',
+          balance: 1498,
+        },
+        {
+          name: 'Sheree Anthony',
+          email: 'shereeanthony@kog.com',
+          balance: 2764,
+        },
+      ];
+
+      const friendUsers = [
+        {
+          name: 'Moore Hensley',
+          friends: ['Sharron Pace'],
+        },
+        {
+          name: 'Sharlene Bush',
+          friends: ['Briana Decker', 'Sharron Pace'],
+        },
+        {
+          name: 'Ross Vazquez',
+          friends: ['Marilyn Mcintosh', 'Padilla Garrison', 'Naomi Buckner'],
+        },
+        {
+          name: 'Elma Head',
+          friends: ['Goldie Gentry', 'Aisha Tran'],
+        },
+        {
+          name: 'Carey Barr',
+          friends: ['Jordan Sampson', 'Eddie Strong'],
+        },
+        {
+          name: 'Blackburn Dotson',
+          friends: ['Jacklyn Lucas', 'Linda Chapman'],
+        },
+        {
+          name: 'Sheree Anthony',
+          friends: ['Goldie Gentry', 'Briana Decker'],
+        },
+      ];
+
+      const sortableUsers = [
+        {
+          name: 'Moore Hensley',
+          friends: ['Sharron Pace'],
+          gender: 'male',
+        },
+        {
+          name: 'Sharlene Bush',
+          friends: ['Briana Decker', 'Sharron Pace'],
+          gender: 'female',
+        },
+        {
+          name: 'Ross Vazquez',
+          friends: ['Marilyn Mcintosh', 'Padilla Garrison', 'Naomi Buckner'],
+          gender: 'male',
+        },
+        {
+          name: 'Elma Head',
+          friends: ['Goldie Gentry', 'Aisha Tran'],
+          gender: 'female',
+        },
+        {
+          name: 'Carey Barr',
+          friends: ['Jordan Sampson', 'Eddie Strong'],
+          gender: 'male',
+        },
+        {
+          name: 'Blackburn Dotson',
+          friends: ['Jacklyn Lucas', 'Linda Chapman'],
+          gender: 'male',
+        },
+        {
+          name: 'Sheree Anthony',
+          friends: ['Goldie Gentry', 'Briana Decker'],
+          gender: 'female',
+        },
+      ];
+
+      const clients = [
+        {
+          name: 'Moore Hensley',
+          gender: 'male',
+          balance: 2811,
+        },
+        {
+          name: 'Sharlene Bush',
+          gender: 'female',
+          balance: 3821,
+        },
+        {
+          name: 'Ross Vazquez',
+          gender: 'male',
+          balance: 3793,
+        },
+        {
+          name: 'Elma Head',
+          gender: 'female',
+          balance: 2278,
+        },
+        {
+          name: 'Carey Barr',
+          gender: 'male',
+          balance: 3951,
+        },
+        {
+          name: 'Blackburn Dotson',
+          gender: 'male',
+          balance: 1498,
+        },
+        {
+          name: 'Sheree Anthony',
+          gender: 'female',
+          balance: 2764,
+        },
+      ];
+
+      function showResult(el, value) {
+        el.textContent = JSON.stringify(value, null, 2);
+      }
+
+      // --- Task 1 ---
+      const t1r = document.getElementById('t1-result');
+      showResult(t1r, getUserNames(nameUsers));
+
+      // --- Task 2 ---
+      const t2f = document.getElementById('t2-friend');
+      const t2r = document.getElementById('t2-result');
+
+      function updateTask2() {
+        showResult(t2r, getUsersWithFriend(friendUsers, t2f.value));
+      }
+
+      t2f.addEventListener('input', updateTask2);
+      updateTask2();
+
+      // --- Task 3 ---
+      const t3r = document.getElementById('t3-result');
+      showResult(t3r, sortByDescendingFriendCount(sortableUsers));
+
+      // --- Task 4 ---
+      const t4g = document.getElementById('t4-gender');
+      const t4r = document.getElementById('t4-result');
+
+      function updateTask4() {
+        showResult(t4r, getTotalBalanceByGender(clients, t4g.value));
+      }
+
+      t4g.addEventListener('input', updateTask4);
+      updateTask4();
+    </script>
+
+    <script type="module" src="./js/task-1.js"></script>
+    <script type="module" src="./js/task-2.js"></script>
+    <script type="module" src="./js/task-3.js"></script>
+    <script type="module" src="./js/task-4.js"></script>
+  </body>
+</html>
